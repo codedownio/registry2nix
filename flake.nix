@@ -2,14 +2,14 @@
   inputs.nixpkgs.url = "github:NixOS/nixpkgs/release-23.05";
   inputs.flake-utils.url = "github:numtide/flake-utils";
 
-  outputs = { self, nixpkgs, flake-utils }@inputs:
+  outputs = { self, nixpkgs, flake-utils }:
     flake-utils.lib.eachDefaultSystem (system:
       let
         pkgs = import nixpkgs { inherit system; };
         default = pkgs.haskell.packages.ghc928.callPackage ./default.nix {};
       in
         rec {
-          packages = rec {
+          packages = {
             inherit default;
             inherit (pkgs) cabal2nix;
           };
