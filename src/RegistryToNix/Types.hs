@@ -68,6 +68,7 @@ data Versions = Versions {
 data Version = Version {
   gitTreeSha1 :: Text
   , nixSha256 :: Maybe NixSha256
+  , yanked :: Maybe Bool
   } deriving (Show, Generic)
 instance HasCodec Version where
   hasCodec _ = genericCodecWithOptions $ dashifyOptions
@@ -77,6 +78,7 @@ instance HasCodec Version where
         tomlOptionsFieldModifier = \_ -> \case
             "gitTreeSha1" -> "git-tree-sha1"
             "nixSha256" -> "nix-sha256"
+            "yanked" -> "yanked"
             x -> error [i|Couldn't dashify: #{x}|]
         }
 
